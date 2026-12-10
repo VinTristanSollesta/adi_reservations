@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config.php';
-startAppSession();
+$requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+startAppSession($requestMethod === 'POST');
 
 function authFailure(string $message): never
 {
@@ -45,7 +46,6 @@ function googleJsonRequest(string $url, ?array $form = null): array
     return $decoded;
 }
 
-$requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($requestMethod === 'POST') {
     $callbackParameters = $_POST;
 } elseif ($requestMethod === 'GET') {

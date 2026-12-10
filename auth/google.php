@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config.php';
-startAppSession();
+$usePostResponse = googleOAuthUsesPostResponse();
+startAppSession($usePostResponse);
 
 $missingSettings = missingGoogleOAuthSettings();
 if ($missingSettings !== []) {
@@ -14,7 +15,7 @@ if ($missingSettings !== []) {
 $clientId = (string) getenv('GOOGLE_CLIENT_ID');
 $redirectUri = (string) getenv('GOOGLE_REDIRECT_URI');
 
-if (googleOAuthUsesPostResponse() && !session_regenerate_id(true)) {
+if ($usePostResponse && !session_regenerate_id(true)) {
     http_response_code(500);
     exit('Unable to secure the Google sign-in session. Please try again.');
 }
@@ -41,7 +42,7 @@ $parameters = [
     'hd' => 'adi.edu.ph',
     'prompt' => 'select_account',
 ];
-if (googleOAuthUsesPostResponse()) {
+if ($usePostResponse) {
     $parameters['response_mode'] = 'form_post';
 }
 

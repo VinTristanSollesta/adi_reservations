@@ -66,21 +66,20 @@ function googleOAuthUsesPostResponse(): bool
         && strtolower((string) parse_url($redirectUri, PHP_URL_SCHEME)) === 'https';
 }
 
-function startAppSession(): void
+function startAppSession(bool $crossSitePost = false): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
 
     session_name('adi_reservation_session');
-    $httpsRequest = requestUsesHttps();
-    $usePostResponse = googleOAuthUsesPostResponse();
+    $useCrossSiteCookie = $crossSitePost && requestUsesHttps();
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
-        'secure' => $httpsRequest,
+        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
         'httponly' => true,
-        'samesite' => $usePostResponse ? 'None' : 'Lax',
+        'samesite' => $useCrossSiteCookie ? 'None' : 'Lax',
     ]);
     session_start();
 }
