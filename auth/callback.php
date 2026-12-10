@@ -45,15 +45,30 @@ function googleJsonRequest(string $url, ?array $form = null): array
     return $decoded;
 }
 
-if (isset($_GET['error'])) {
+$requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if ($requestMethod === 'POST') {
+    $callbackParameters = $_POST;
+} elseif ($requestMethod === 'GET') {
+    $callbackParameters = $_GET;
+} else {
+    authFailure('Google sign-in could not be verified. Please try again.');
+}
+
+if (isset($callbackParameters['error'])) {
     authFailure('Google sign-in was cancelled or could not be completed.');
 }
 
 $oauth = $_SESSION['google_oauth'] ?? null;
-$state = $_GET['state'] ?? '';
-$code = $_GET['code'] ?? '';
+$state = $callbackParameters['state'] ?? '';
+$code = $callbackParameters['code'] ?? '';
+$issuer = $callbackParameters['iss'] ?? null;
 if (!is_array($oauth) || !is_string($state) || !is_string($code)
     || $code === '' || !hash_equals((string) $oauth['state'], $state)) {
+    authFailure('Google sign-in could not be verified. Please try again.');
+}
+if ($issuer !== null
+    && (!is_string($issuer)
+        || !in_array($issuer, ['https://accounts.google.com', 'accounts.google.com'], true))) {
     authFailure('Google sign-in could not be verified. Please try again.');
 }
 unset($_SESSION['google_oauth']);

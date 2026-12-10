@@ -52,6 +52,20 @@ function loadEnvironmentFile(): void
 
 loadEnvironmentFile();
 
+function requestUsesHttps(): bool
+{
+    return isset($_SERVER['HTTPS'])
+        && $_SERVER['HTTPS'] !== ''
+        && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+}
+
+function googleOAuthUsesPostResponse(): bool
+{
+    $redirectUri = getenv('GOOGLE_REDIRECT_URI') ?: '';
+    return requestUsesHttps()
+        && strtolower((string) parse_url($redirectUri, PHP_URL_SCHEME)) === 'https';
+}
+
 function startAppSession(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -59,12 +73,14 @@ function startAppSession(): void
     }
 
     session_name('adi_reservation_session');
+    $httpsRequest = requestUsesHttps();
+    $usePostResponse = googleOAuthUsesPostResponse();
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
-        'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => $httpsRequest,
         'httponly' => true,
-        'samesite' => 'Lax',
+        'samesite' => $usePostResponse ? 'None' : 'Lax',
     ]);
     session_start();
 }
