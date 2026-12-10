@@ -18,7 +18,7 @@ A lightweight PHP and MySQL reservation app with Google Workspace sign-in, a res
    - `mysql -u root -p adi_reservation < migrations/004_reservation_projector_date_ranges.sql`
 3. Configure the database and Google OAuth variables in the root `.env` file. `.env.example` contains the expected keys.
 4. In Google Cloud Console, create a Google OAuth web client and add these authorized redirect URIs:
-   - Production: `https://adi.edu.ph/reservation/auth/callback.php`
+   - Production: `https://adi.edu.ph/reservation/auth/complete.php`
    - Local XAMPP: `http://localhost/reservation/auth/callback.php`
    
    Add both origins as authorized JavaScript origins if desired (`https://adi.edu.ph` and `http://localhost`). Configure:
