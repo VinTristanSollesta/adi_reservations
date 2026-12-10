@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config.php';
-$usePostResponse = googleOAuthUsesPostResponse();
+$usePostResponse = true;
 startAppSession($usePostResponse);
 
 $missingSettings = missingGoogleOAuthSettings();
