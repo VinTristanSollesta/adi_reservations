@@ -61,9 +61,10 @@ function requestUsesHttps(): bool
 
 function googleOAuthUsesPostResponse(): bool
 {
-    $redirectUri = getenv('GOOGLE_REDIRECT_URI') ?: '';
-    return requestUsesHttps()
-        && strtolower((string) parse_url($redirectUri, PHP_URL_SCHEME)) === 'https';
+    // $redirectUri = getenv('GOOGLE_REDIRECT_URI') ?: '';
+    // return requestUsesHttps()
+    //     && strtolower((string) parse_url($redirectUri, PHP_URL_SCHEME)) === 'https';
+    return false;
 }
 
 function startAppSession(bool $crossSitePost = false): void
