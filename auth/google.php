@@ -32,8 +32,9 @@ $_SESSION['google_oauth'] = [
 
 $parameters = [
     'client_id' => $clientId,
-    'redirect_uri' => $redirectUri,
+    'redirect_uri' => $redirectUri, // must point to .../callback.html
     'response_type' => 'code',
+    'response_mode' => 'fragment',
     'scope' => 'openid email profile',
     'state' => $state,
     'nonce' => $nonce,
