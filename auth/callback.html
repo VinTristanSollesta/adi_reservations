@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Completing Sign-In...</title>
+    <title>Signing in...</title>
   </head>
   <body>
     <script>
-      const hash = window.location.hash.substring(1);
-      const params = new URLSearchParams(hash || window.location.search);
-      const iss = params.get("iss");
-      if (iss) {
-        params.set("iss", iss.replace(/^https?:\/\//i, ""));
-      }
-      window.location.replace("callback.php?" + params.toString());
+      const raw =
+        window.location.hash.substring(1) ||
+        window.location.search.substring(1);
+      const encoded = btoa(raw)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+      window.location.replace("callback.php?payload=" + encoded);
     </script>
   </body>
 </html>

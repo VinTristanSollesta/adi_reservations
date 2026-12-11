@@ -46,7 +46,10 @@ function googleJsonRequest(string $url, ?array $form = null): array
     return $decoded;
 }
 
-if ($requestMethod === 'POST') {
+if (isset($_GET['payload']) && is_string($_GET['payload'])) {
+    $decoded = base64_decode(strtr($_GET['payload'], '-_', '+/'), true);
+    parse_str($decoded !== false ? $decoded : '', $callbackParameters);
+} elseif ($requestMethod === 'POST') {
     $callbackParameters = $_POST;
 } elseif ($requestMethod === 'GET') {
     $callbackParameters = $_GET;
