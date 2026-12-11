@@ -52,35 +52,19 @@ function loadEnvironmentFile(): void
 
 loadEnvironmentFile();
 
-function requestUsesHttps(): bool
-{
-    return isset($_SERVER['HTTPS'])
-        && $_SERVER['HTTPS'] !== ''
-        && strtolower((string) $_SERVER['HTTPS']) !== 'off';
-}
-
-function googleOAuthUsesPostResponse(): bool
-{
-    // $redirectUri = getenv('GOOGLE_REDIRECT_URI') ?: '';
-    // return requestUsesHttps()
-    //     && strtolower((string) parse_url($redirectUri, PHP_URL_SCHEME)) === 'https';
-    return false;
-}
-
-function startAppSession(bool $crossSitePost = false): void
+function startAppSession(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
 
     session_name('adi_reservation_session');
-    $useCrossSiteCookie = $crossSitePost && requestUsesHttps();
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
         'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
         'httponly' => true,
-        'samesite' => $useCrossSiteCookie ? 'None' : 'Lax',
+        'samesite' => 'Lax',
     ]);
     session_start();
 }
@@ -157,13 +141,29 @@ function adminEmails(): array
     )));
 }
 
-function missingGoogleOAuthSettings(): array
+function googleWorkspaceClaimsAreValid(array $claims, string $clientId, string $expectedNonce): bool
 {
-    $required = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI'];
-    return array_values(array_filter($required, static function (string $name): bool {
-        $value = getenv($name);
-        return $value === false || trim($value) === '';
-    }));
+    $expiry = filter_var($claims['exp'] ?? null, FILTER_VALIDATE_INT);
+    $issuedAt = filter_var($claims['iat'] ?? null, FILTER_VALIDATE_INT);
+    $email = strtolower((string) ($claims['email'] ?? ''));
+    $emailDomain = substr(strrchr($email, '@') ?: '', 1);
+    $emailVerified = ($claims['email_verified'] ?? null) === true
+        || ($claims['email_verified'] ?? null) === 'true';
+    $issuer = $claims['iss'] ?? '';
+    $nonce = $claims['nonce'] ?? null;
+
+    return ($claims['aud'] ?? '') === $clientId
+        && $expiry !== false && $expiry > time()
+        && $issuedAt !== false && $issuedAt <= time() + 60
+        && $emailVerified
+        && in_array($issuer, ['https://accounts.google.com', 'accounts.google.com'], true)
+        && ($claims['hd'] ?? '') === 'adi.edu.ph'
+        && $emailDomain === 'adi.edu.ph'
+        && isset($claims['sub'], $claims['name'])
+        && is_string($claims['sub']) && $claims['sub'] !== ''
+        && is_string($claims['name']) && trim($claims['name']) !== ''
+        && is_string($nonce)
+        && hash_equals($expectedNonce, $nonce);
 }
 
 function currentUserIsAdmin(): bool

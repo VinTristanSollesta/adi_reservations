@@ -153,6 +153,9 @@ button.day-cell:hover { border-color: #9dc5e4; background: #f2f8fd; }
 .signin-panel { padding: 17px; border-radius: 7px; background: #f7f9fc; }
 .signin-panel > p:first-child { margin: 0 0 15px; color: #59697e; font-size: 12px; line-height: 1.6; }
 .signin-button { text-decoration: none; }
+.google-login-panel { max-width: 520px; margin: 7vh auto; text-align: center; }
+.google-login-panel h1 { font-size: clamp(26px, 4vw, 34px); }
+.google-login-panel #google-button { display: flex; justify-content: center; margin: 26px 0 10px; }
 .signin-domain { margin: 12px 0 0; color: #8995a4; font-size: 10px; text-align: center; }
 .account-callout { margin: 0 0 16px; padding: 10px 12px; border-radius: 5px; background: #f7f9fc; color: #64748a; font-size: 11px; }
 .account-callout strong { color: var(--ink); }
