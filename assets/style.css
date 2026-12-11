@@ -42,13 +42,10 @@ button { cursor: pointer; }
 .brand-mark {
     width: 38px;
     height: 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255,255,255,.55);
+    display: block;
     border-radius: 50%;
-    font-family: 'Manrope', sans-serif;
-    font-size: 19px;
-    font-weight: 800;
+    background: #fff;
+    object-fit: contain;
 }
 .brand strong, .brand small { display: block; }
 .brand strong { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: .01em; }
@@ -153,10 +150,24 @@ button.day-cell:hover { border-color: #9dc5e4; background: #f2f8fd; }
 .signin-panel { padding: 17px; border-radius: 7px; background: #f7f9fc; }
 .signin-panel > p:first-child { margin: 0 0 15px; color: #59697e; font-size: 12px; line-height: 1.6; }
 .signin-button { text-decoration: none; }
-.google-login-panel { max-width: 520px; margin: 7vh auto; text-align: center; }
-.google-login-panel h1 { font-size: clamp(26px, 4vw, 34px); }
-.google-login-panel #google-button { display: flex; justify-content: center; margin: 26px 0 10px; }
 .signin-domain { margin: 12px 0 0; color: #8995a4; font-size: 10px; text-align: center; }
+.auth-page { min-height: 100vh; background: radial-gradient(ellipse at 50% 0, #e8f1fa 0, #f5f7fa 52%); }
+.auth-shell { display: grid; width: min(100% - 32px, 430px); min-height: 100vh; align-content: center; justify-items: center; gap: 22px; margin: 0 auto; padding: 32px 0; }
+.auth-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
+.auth-brand img { width: 56px; height: 56px; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 2px 8px rgba(16, 43, 78, .1); }
+.auth-brand strong, .auth-brand small { display: block; }
+.auth-brand strong { font-family: 'Manrope', sans-serif; font-size: 14px; }
+.auth-brand small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.google-login-panel { width: 100%; padding: 38px 34px 30px; border: 1px solid #e8edf3; border-radius: 14px; background: #fff; box-shadow: 0 16px 44px rgba(23, 50, 79, .09); text-align: center; }
+.google-login-panel .eyebrow { margin-bottom: 12px; }
+.google-login-panel h1 { font-size: clamp(28px, 6vw, 36px); }
+.google-login-panel .intro-copy { max-width: 300px; margin: 12px auto 0; font-size: 13px; line-height: 1.6; }
+.google-login-panel #google-button { display: flex; min-height: 44px; justify-content: center; margin: 27px 0 10px; }
+.google-login-panel .notice { margin: 22px 0 0; text-align: left; }
+.auth-domain-note { margin: 18px 0 0; color: #7c8999; font-size: 11px; }
+.auth-domain-note strong { color: #4a5d73; }
+.auth-back-link { color: #52657b; font-size: 12px; text-decoration: none; }
+.auth-back-link:hover { color: var(--blue); text-decoration: underline; }
 .account-callout { margin: 0 0 16px; padding: 10px 12px; border-radius: 5px; background: #f7f9fc; color: #64748a; font-size: 11px; }
 .account-callout strong { color: var(--ink); }
 .inventory-layout { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.4fr); gap: 20px; align-items: start; }
@@ -218,6 +229,7 @@ footer { padding: 23px 0 0; color: #929dac; text-align: center; font-size: 10px;
     .mobile-break { display: initial; }
     .intro-copy { max-width: 300px; font-size: 13px; line-height: 1.6; }
     .panel { padding: 21px 17px; }
+    .google-login-panel { padding: 32px 21px 26px; }
     .field-row { gap: 9px; }
     .calendar-header { align-items: flex-start; flex-direction: column; gap: 16px; }
     .month-controls { align-self: stretch; justify-content: space-between; }

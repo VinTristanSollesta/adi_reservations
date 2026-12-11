@@ -110,7 +110,7 @@ $user = currentUser();
 <body>
 <header class="topbar">
     <a class="brand" href="../index.php">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <img class="brand-mark" src="../assets/adi-seal.svg" alt="">
         <span><strong>Ateneo de Iloilo</strong><small>Projector inventory</small></span>
     </a>
     <div class="topbar-actions">

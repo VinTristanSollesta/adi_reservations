@@ -66,7 +66,7 @@ $success = ($_GET['success'] ?? '') === '1';
 <body>
 <header class="topbar">
     <a class="brand" href="index.php" aria-label="Ateneo de Iloilo projector reservations home">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <img class="brand-mark" src="assets/adi-seal.svg" alt="">
         <span><strong>Ateneo de Iloilo</strong><small>Projector reservations</small></span>
     </a>
     <div class="topbar-actions">

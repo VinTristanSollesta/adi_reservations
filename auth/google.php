@@ -27,12 +27,16 @@ $csrf = csrfToken();
     <title>Sign in | Ateneo de Iloilo Projector Reservations</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
-<main class="page-shell">
-    <section class="panel google-login-panel">
-        <p class="eyebrow">ATENEO DE ILOILO</p>
-        <h1>Sign in to reserve equipment</h1>
-        <p class="intro-copy">Use your verified @adi.edu.ph Google Workspace account.</p>
+<body class="auth-page">
+<main class="auth-shell">
+    <a class="auth-brand" href="../index.php">
+        <img src="../assets/adi-seal.svg" alt="">
+        <span><strong>Ateneo de Iloilo</strong><small>Projector reservations</small></span>
+    </a>
+    <section class="google-login-panel">
+        <p class="eyebrow">SECURE SIGN IN</p>
+        <h1>Welcome</h1>
+        <p class="intro-copy">Sign in with your school Google Workspace account to continue.</p>
         <?php if ($setupError !== ''): ?>
             <div class="notice notice-error" role="alert"><?= h($setupError) ?></div>
         <?php else: ?>
@@ -98,8 +102,9 @@ $csrf = csrfToken();
                 onerror="document.getElementById('google-signin-message').textContent='Google sign-in could not load. Check your connection and try again.'"
             ></script>
         <?php endif; ?>
-        <p><a href="../index.php">Back to reservations</a></p>
+        <p class="auth-domain-note">Only verified <strong>@adi.edu.ph</strong> accounts can sign in.</p>
     </section>
+    <a class="auth-back-link" href="../index.php">← Back to reservations</a>
 </main>
 </body>
 </html>
